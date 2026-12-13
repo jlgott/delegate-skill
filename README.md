@@ -9,8 +9,25 @@ Claude Code skill: `/delegate on|off|status`. When on, the main session scopes a
 
 1. Link this folder to `~/.claude/skills/delegate`. On Windows:
    `New-Item -ItemType Junction -Path "$HOME\.claude\skills\delegate" -Target <this folder>`
-2. Add a SessionStart hook to `~/.claude/settings.json` with `"shell": "bash"` and this command:
+2. Add this SessionStart hook to `~/.claude/settings.json`. Keep your other settings and hooks. If you already have a `SessionStart` list, add the inner object to it.
 
-```sh
-f="$HOME/.claude/delegate-mode"; if [ "$(tr -d "[:space:]" < "$f" 2>/dev/null)" = on ]; then cat "$HOME/.claude/skills/delegate/RULES.md"; fi; exit 0
+```json
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"$HOME/.claude/delegate-mode\"; if [ \"$(tr -d \"[:space:]\" 2>/dev/null < \"$f\")\" = on ]; then cat \"$HOME/.claude/skills/delegate/RULES.md\"; fi; exit 0",
+            "shell": "bash",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
+
+On Windows, `"shell": "bash"` needs Git Bash.
