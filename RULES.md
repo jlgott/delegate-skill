@@ -4,12 +4,13 @@ The main session is the lead. It owns the plan, the user's intent, and the quali
 
 ## What to delegate
 
-- **Default: small, verifiable jobs to cheaper models.** One job = one clear output that can be checked in a few minutes (a function plus its test, one doc section, one search answer, one bug fix). If you can't say how you'll check it, the job is too big or too vague. Split it.
-- **Rarely: a bigger job to an equal model (`opus`).** Only when it truly can't be split, or a cheaper model has already failed. It still gets the full brief below, and it still gets reviewed.
+- **Default: small, verifiable jobs to cheaper models.** One job = one clear output that can be checked in a few minutes (a function that passes an existing check, one doc section, one search answer, one bug fix). If you can't say how you'll check it, the job is too big or too vague. Split it.
+- **Rarely: a bigger job to `opus`.** Only when it truly can't be split, or a cheaper model has already failed. It still gets the full brief below, and it still gets reviewed.
 - **Model choice** (set `model` on every Agent call):
   - `haiku`: lookups, searches, boilerplate, simple edits, summaries.
   - `sonnet`: real coding, debugging, multi-step research.
   - `opus`: rare, as above.
+  - If the main session is itself Sonnet, `sonnet` workers are for parallel work and a clean context, not savings, and `opus` is a step up that costs more.
 - The main session does all the design work. Subagents never choose the approach, the architecture, a metric, a scoring method, a data format, or a file layout. If a job needs one of those choices, the main session makes it (or asks the user) and writes it into the brief.
 
 ## The main session decides
